@@ -10,12 +10,12 @@
 #define CITAIDEL_VERSION_PATCH 1
 #define CITAIDEL_VERSION_TEXT "1.2.1"
 
-WindowManagerPalette wmpal = WindowManagerPalette(
+litw::WindowManagerPalette wmpal = litw::WindowManagerPalette(
     "\033[38;2;255;255;255;48;2;0;0;0m",
     "\033[38;2;255;255;255;48;2;18;18;18m",
     "\033[38;2;255;255;255;48;2;36;36;36m"
 );
-WindowPalette winpal = WindowPalette(
+litw::WindowPalette winpal = litw::WindowPalette(
     "\033[38;2;255;255;255;48;2;37;0;100m",
     "\033[38;2;255;255;255;48;2;102;49;0m",
     "\033[38;2;255;255;255;48;2;5;5;5m",
@@ -24,7 +24,7 @@ WindowPalette winpal = WindowPalette(
     "\033[48;2;45;45;45m"
 );
 
-WindowManager wm("Citaidel", wmpal, winpal);
+litw::WindowManager wm("Citaidel", wmpal, winpal);
 std::string vcpkgPath = "";
 
 enum class projectType {
@@ -32,7 +32,7 @@ enum class projectType {
     library
 };
 
-class aboutWindow : public Window {
+class aboutWindow : public litw::Window {
     std::vector<std::string> cilogo = {
     "  ▟██ █ █████ ▟██▙ █ ██▙ ███ █    ",
     "  █       █   █  █   █ █ █   █    ",
@@ -46,48 +46,48 @@ class aboutWindow : public Window {
         "integration."
     };
 public:
-    aboutWindow() : Window("About", 41, 21, winpal) {
+    aboutWindow() : litw::Window("About", 41, 21, winpal) {
         resizeable = false;
-        auto& vbox = Add<VerticalContainer>(2, 2, 1);
-        vbox.Add<TextBox>(cilogo);
-        vbox.Add<TextBox>(info);
-        auto& hbox = vbox.Add<HorizontalContainer>();
-        hbox.Add<Label>(CITAIDEL_VERSION_TEXT);
-        hbox.Add<Label>("From Ladsm");
-        hbox.Add<Label>("31/8/2026");
-        vbox.Add<Label>("https://github.com/Ladsm/Citaidel");
-        vbox.Add<Button>("Close", [this]() { wm.RemoveWindow(this); });
+        auto& vbox = Add<litw::VerticalContainer>(2, 2, 1);
+        vbox.Add<litw::TextBox>(cilogo);
+        vbox.Add<litw::TextBox>(info);
+        auto& hbox = vbox.Add<litw::HorizontalContainer>();
+        hbox.Add<litw::Label>(CITAIDEL_VERSION_TEXT);
+        hbox.Add<litw::Label>("From Ladsm");
+        hbox.Add<litw::Label>("26/11/2026");
+        vbox.Add<litw::Label>("https://github.com/Ladsm/Citaidel");
+        vbox.Add<litw::Button>("Close", [this]() { wm.RemoveWindow(this); });
     }
 };
 
-class projectManager : public Window {
+class projectManager : public litw::Window {
     std::string projectName = "";
     projectType pt = projectType::binary;
     bool projectTypeBool = false;
     bool Release = false;
-    Label* projectLabel = nullptr;
-    Label* projectTypeLabel = nullptr;
+    litw::Label* projectLabel = nullptr;
+    litw::Label* projectTypeLabel = nullptr;
 public:
     projectManager() : Window("Project Manager", 56, 19, winpal) {
         resizeable = false;
-        auto& vbox = Add<VerticalContainer>(2, 2, 1);
-        projectLabel = &vbox.Add<Label>("Project: ");
-        auto& hbox = vbox.Add<HorizontalContainer>();
-        hbox.Add<Label>("Change project name ");
-        hbox.Add<TextInput>(26, &projectName);
-        projectTypeLabel = &vbox.Add<Label>("");
-        auto& hbox2 = vbox.Add<HorizontalContainer>();
-        hbox2.Add<Toggle>("Change project type", projectTypeBool);
-        hbox2.Add<Toggle>("Release", Release);
-        vbox.Add<HorizontalSeparator>();
-        auto& hbox3 = vbox.Add<HorizontalContainer>();
-        hbox3.Add<Button>("Init", [this]() { init(projectTypeBool, projectName, &wm); });
-        hbox3.Add<Button>("clean build folder", [this]() { clean(&wm); });
-        hbox3.Add<Button>("build", [this]() { build(&wm, Release, vcpkgPath); });
-        hbox3.Add<Button>("run", [this]() { run(&wm); });
-        auto& hbox4 = vbox.Add<HorizontalContainer>();
-        hbox4.Add<Button>("Close", [this]() { wm.RemoveWindow(this); });
-        hbox4.Add<Button>("Exit Citaidel", [this]() { wm.exit(0); });
+        auto& vbox = Add<litw::VerticalContainer>(2, 2, 1);
+        projectLabel = &vbox.Add<litw::Label>("Project: ");
+        auto& hbox = vbox.Add<litw::HorizontalContainer>();
+        hbox.Add<litw::Label>("Change project name ");
+        hbox.Add<litw::TextInput>(26, &projectName);
+        projectTypeLabel = &vbox.Add<litw::Label>("");
+        auto& hbox2 = vbox.Add<litw::HorizontalContainer>();
+        hbox2.Add<litw::Toggle>("Change project type", projectTypeBool);
+        hbox2.Add<litw::Toggle>("Release", Release);
+        vbox.Add<litw::HorizontalSeparator>();
+        auto& hbox3 = vbox.Add<litw::HorizontalContainer>();
+        hbox3.Add<litw::Button>("Init", [this]() { init(projectTypeBool, projectName, &wm); });
+        hbox3.Add<litw::Button>("clean build folder", [this]() { clean(&wm); });
+        hbox3.Add<litw::Button>("build", [this]() { build(&wm, Release, vcpkgPath); });
+        hbox3.Add<litw::Button>("run", [this]() { run(&wm); });
+        auto& hbox4 = vbox.Add<litw::HorizontalContainer>();
+        hbox4.Add<litw::Button>("Close", [this]() { wm.RemoveWindow(this); });
+        hbox4.Add<litw::Button>("Exit Citaidel", [this]() { wm.exit(0); });
     }
 
     void Draw(std::ostream& buffer) override {
@@ -130,32 +130,32 @@ std::vector<std::string> loadFileLines(const std::filesystem::path& path) {
     lines.push_back(currentLine);
     return lines;
 }
-class textEditor : public Window {
+class textEditor : public litw::Window {
     std::vector<std::string> text = { "" };
     std::string filename = "file.cpp";
     std::filesystem::path filePath;
-    LargeTextInput* textInput = nullptr;
+    litw::LargeTextInput* textInput = nullptr;
 
 public:
     textEditor(const std::filesystem::path& pathToOpen = "")
-        : Window("Text Editor", 60, 30, winpal), filePath(pathToOpen) {
+        : litw::Window("Text Editor", 60, 30, winpal), filePath(pathToOpen) {
 
         if (!filePath.empty()) {
             filename = filePath.filename().string();
             text = loadFileLines(filePath);
         }
 
-        auto& vbox = Add<VerticalContainer>(2, 2, 1);
-        textInput = &vbox.Add<LargeTextInput>(20, 56, &text, true);
+        auto& vbox = Add<litw::VerticalContainer>(2, 2, 1);
+        textInput = &vbox.Add<litw::LargeTextInput>(20, 56, &text, true);
         textInput->createCppSnippets();
-        vbox.Add<HorizontalSeparator>();
+        vbox.Add<litw::HorizontalSeparator>();
 
-        auto& hbox = vbox.Add<HorizontalContainer>();
-        hbox.Add<Button>("Save", [this]() {
+        auto& hbox = vbox.Add<litw::HorizontalContainer>();
+        hbox.Add<litw::Button>("Save", [this]() {
             saveFile();
             });
-        hbox.Add<TextInput>(34, &filename);
-        hbox.Add<Button>("Close", [this]() { wm.RemoveWindow(this); });
+        hbox.Add<litw::TextInput>(34, &filename);
+        hbox.Add<litw::Button>("Close", [this]() { wm.RemoveWindow(this); });
     }
 
     void saveFile() {
@@ -178,12 +178,12 @@ public:
     }
 };
 
-class Files : public Window {
+class Files : public litw::Window {
     std::filesystem::path currentPath = fflib::current_path();
     std::filesystem::path pendingPath = "";
     bool needsRefresh = false;
-    Label* PathLabel = nullptr;
-    VerticalContainer* fileListContainer;
+    litw::Label* PathLabel = nullptr;
+    litw::VerticalContainer* fileListContainer;
 public:
     void changeDirectory(const std::filesystem::path& newPath) {
         pendingPath = newPath;
@@ -196,12 +196,12 @@ public:
         fileListContainer->y = 2;
         fileListContainer->spacing = 0;
 
-        fileListContainer->Add<Button>("Force Refresh", [this]() {
+        fileListContainer->Add<litw::Button>("Force Refresh", [this]() {
             needsRefresh = true;
             });
 
         if (currentPath.has_parent_path()) {
-            fileListContainer->Add<Button>("..", [this]() {
+            fileListContainer->Add<litw::Button>("..", [this]() {
                 changeDirectory(currentPath.parent_path());
                 });
         }
@@ -212,37 +212,37 @@ public:
             std::error_code ec;
 
             if (std::filesystem::is_directory(fullPath, ec)) {
-                auto& row = fileListContainer->Add<HorizontalContainer>();
-                row.Add<Button>("Delete", [this, fullPath]() {
+                auto& row = fileListContainer->Add<litw::HorizontalContainer>();
+                row.Add<litw::Button>("Delete", [this, fullPath]() {
                     fflib::rm_rf(fullPath);
                     needsRefresh = true;
                     });
-                row.Add<Button>("  Open   ", [this, fullPath]() {
+                row.Add<litw::Button>("  Open   ", [this, fullPath]() {
                     changeDirectory(fullPath);
                     });
 
-                row.Add<Label>("Directory  " + entryName);
+                row.Add<litw::Label>("Directory  " + entryName);
             }
             else {
-                auto& row = fileListContainer->Add<HorizontalContainer>();
-                row.Add<Button>("Delete", [this, fullPath]() {
+                auto& row = fileListContainer->Add<litw::HorizontalContainer>();
+                row.Add<litw::Button>("Delete", [this, fullPath]() {
                     fflib::rm(fullPath);
                     needsRefresh = true;
                     });
-                row.Add<Button>("edit file", [fullPath]() {
-                    auto editor = makeSharedWindow<textEditor>(fullPath);
+                row.Add<litw::Button>("edit file", [fullPath]() {
+                    auto editor = litw::makeSharedWindow<textEditor>(fullPath);
                     wm.AddWindow(editor);
                     });
-                row.Add<Label>("file       " + entryName);
+                row.Add<litw::Label>("file       " + entryName);
             }
         }
     }
 
-    Files() : Window("Files", 75, 30, winpal) {
-        auto& vbox = Add<VerticalContainer>(2, 2, 1);
-        PathLabel = &vbox.Add<Label>("");
-        vbox.Add<HorizontalSeparator>();
-        fileListContainer = &vbox.Add<VerticalContainer>();
+    Files() : litw::Window("Files", 75, 30, winpal) {
+        auto& vbox = Add<litw::VerticalContainer>(2, 2, 1);
+        PathLabel = &vbox.Add<litw::Label>("");
+        vbox.Add<litw::HorizontalSeparator>();
+        fileListContainer = &vbox.Add<litw::VerticalContainer>();
         fileList();
     }
 
@@ -267,28 +267,28 @@ public:
     }
 };
 
-class projectFileManager : public Window {
+class projectFileManager : public litw::Window {
     std::string filename = "";
 
     bool isHeader = false;
     bool isBoth = false;
 public:
-    projectFileManager() : Window("Project File Manager", 50, 19, winpal) {
+    projectFileManager() : litw::Window("Project File Manager", 50, 19, winpal) {
         resizeable = false;
-        auto& vbox = Add<VerticalContainer>(2, 2, 1);
-        auto& hbox = vbox.Add<HorizontalContainer>();
-        hbox.Add<Label>("Filename: ");
-        hbox.Add<TextInput>(20, &filename);
-        vbox.Add<Label>("(Don't add file extension)");
-        auto& hbox2 = vbox.Add<HorizontalContainer>();
-        hbox2.Add<Toggle>("is header", isHeader);
-        hbox2.Add<Toggle>("is header and cpp", isBoth);
-        vbox.Add<HorizontalSeparator>();
-        vbox.Add<Button>("Add", [this]() {
+        auto& vbox = Add<litw::VerticalContainer>(2, 2, 1);
+        auto& hbox = vbox.Add<litw::HorizontalContainer>();
+        hbox.Add<litw::Label>("Filename: ");
+        hbox.Add<litw::TextInput>(20, &filename);
+        vbox.Add<litw::Label>("(Don't add file extension)");
+        auto& hbox2 = vbox.Add<litw::HorizontalContainer>();
+        hbox2.Add<litw::Toggle>("is header", isHeader);
+        hbox2.Add<litw::Toggle>("is header and cpp", isBoth);
+        vbox.Add<litw::HorizontalSeparator>();
+        vbox.Add<litw::Button>("Add", [this]() {
             fileAdd(&wm, filename, isHeader, isBoth);
             });
-        vbox.Add<HorizontalSeparator>();
-        vbox.Add<Button>("Remove", [this]() {
+        vbox.Add<litw::HorizontalSeparator>();
+        vbox.Add<litw::Button>("Remove", [this]() {
             fileRemove(&wm, filename, isHeader, isBoth);
             });
     }
@@ -297,11 +297,11 @@ public:
     }
 };
 
-class gitWindow : public Window {
+class gitWindow : public litw::Window {
     std::vector<std::string> text = { "" };
     std::string cloneUrl = "https://github.com/";
-    LargeTextInput* textInput = nullptr;
-    VerticalContainer* VCGit = nullptr;
+    litw::LargeTextInput* textInput = nullptr;
+    litw::VerticalContainer* VCGit = nullptr;
     bool lastGitState = false;
 
     bool inGitDirectory() {
@@ -313,22 +313,22 @@ class gitWindow : public Window {
         VCGit->children.clear();
 
         if (!inGitDirectory()) {
-            VCGit->Add<Button>("Initialize git repository", [this]() {
+            VCGit->Add<litw::Button>("Initialize git repository", [this]() {
                 gitInit(&wm);
                 });
 
-            auto& cloneRow = VCGit->Add<HorizontalContainer>();
-            cloneRow.Add<Label>("URL: ");
-            cloneRow.Add<TextInput>(60, &cloneUrl);
-            VCGit->Add<Button>("Clone", [this]() {
+            auto& cloneRow = VCGit->Add<litw::HorizontalContainer>();
+            cloneRow.Add<litw::Label>("URL: ");
+            cloneRow.Add<litw::TextInput>(60, &cloneUrl);
+            VCGit->Add<litw::Button>("Clone", [this]() {
                 gitClone(&wm, cloneUrl);
                 });
         }
         else {
-            VCGit->Add<Label>("Commit Message");
-            textInput = &VCGit->Add<LargeTextInput>(6, 40, &text, false);
-            auto& actionRow = VCGit->Add<HorizontalContainer>();
-            actionRow.Add<Button>("Commit All", [this]() {
+            VCGit->Add<litw::Label>("Commit Message");
+            textInput = &VCGit->Add<litw::LargeTextInput>(6, 40, &text, false);
+            auto& actionRow = VCGit->Add<litw::HorizontalContainer>();
+            actionRow.Add<litw::Button>("Commit All", [this]() {
                 std::string fullMsg;
                 for (size_t i = 0; i < text.size(); ++i) {
                     fullMsg += text[i] + (i + 1 < text.size() ? "\n" : "");
@@ -336,15 +336,15 @@ class gitWindow : public Window {
                 gitCommitAll(&wm, fullMsg);
                 });
 
-            actionRow.Add<Button>("Fetch", [this]() {
+            actionRow.Add<litw::Button>("Fetch", [this]() {
                 gitFetch(&wm, "origin");
                 });
 
-            actionRow.Add<Button>("Pull", [this]() {
+            actionRow.Add<litw::Button>("Pull", [this]() {
                 gitPull(&wm, "origin", "main");
                 });
 
-            actionRow.Add<Button>("Push to Origin", [this]() {
+            actionRow.Add<litw::Button>("Push to Origin", [this]() {
                 gitPushToOrigin(&wm, "main");
                 });
         }
@@ -352,8 +352,8 @@ class gitWindow : public Window {
 
 public:
     gitWindow() : Window("Git Manager", 65, 10, winpal) {
-        auto& vbox = Add<VerticalContainer>(2, 2, 1);
-        VCGit = &vbox.Add<VerticalContainer>();
+        auto& vbox = Add<litw::VerticalContainer>(2, 2, 1);
+        VCGit = &vbox.Add<litw::VerticalContainer>();
         VCGit->spacing = 1;
 
         lastGitState = inGitDirectory();
@@ -388,17 +388,17 @@ public:
     }
 };
 
-class ShellWindow : public Window {
+class ShellWindow : public litw::Window {
 public:
-    ShellWindow() : Window("Terminal", 80, 24, winpal) {}
+    ShellWindow() : litw::Window("Terminal", 80, 24, winpal) {}
     static std::shared_ptr<ShellWindow> Create() {
         auto win = std::make_shared<ShellWindow>();
-        win->Add<ShellWidget>(1, 1, win);
+        win->Add<litw::ShellWidget>(1, 1, win);
         return win;
     }
 };
 
-class headerLibrariesWindow : public Window {
+class headerLibrariesWindow : public litw::Window {
     std::vector<std::string> text = {
         "This window is for large header only files.",
         "The only files right now are:",
@@ -406,22 +406,22 @@ class headerLibrariesWindow : public Window {
         "fflib - simple file library",
     };
 public:
-    headerLibrariesWindow() : Window("Header Libraries Add", 50, 14, winpal) {
+    headerLibrariesWindow() : litw::Window("Header Libraries Add", 50, 14, winpal) {
         resizeable = false;
-        auto& vbox = Add<VerticalContainer>(2, 2, 1);
-        vbox.Add<TextBox>(text);
-        vbox.Add<HorizontalSeparator>();
-        auto& hbox = vbox.Add<HorizontalContainer>();
-        hbox.Add<Button>("mktui.h", [this](){
+        auto& vbox = Add<litw::VerticalContainer>(2, 2, 1);
+        vbox.Add<litw::TextBox>(text);
+        vbox.Add<litw::HorizontalSeparator>();
+        auto& hbox = vbox.Add<litw::HorizontalContainer>();
+        hbox.Add<litw::Button>("mktui.h", [this](){
         		createMktui(&wm);
         });
-        hbox.Add<Button>("fflib.hpp", [this](){
+        hbox.Add<litw::Button>("fflib.hpp", [this](){
         		createFflib(&wm);
         });
     }
 };
 
-class CMakeLibraryAdd : public Window {
+class CMakeLibraryAdd : public litw::Window {
     std::vector<std::string> text = {
         "Very simple library adder, just adds",
         "find_package(name REQUIRED) and",
@@ -429,12 +429,12 @@ class CMakeLibraryAdd : public Window {
     };
     std::string libraryName = "";
 public:
-    CMakeLibraryAdd() : Window("CMake Library Add", 61, 13, winpal) {
+    CMakeLibraryAdd() : litw::Window("CMake Library Add", 61, 13, winpal) {
         resizeable = false;
-        auto& vbox = Add<VerticalContainer>(2, 2, 1);
-        vbox.Add<TextBox>(text);
-        vbox.Add<TextInput>(30, &libraryName);
-        vbox.Add<Button>("Add", [this]() {
+        auto& vbox = Add<litw::VerticalContainer>(2, 2, 1);
+        vbox.Add<litw::TextBox>(text);
+        vbox.Add<litw::TextInput>(30, &libraryName);
+        vbox.Add<litw::Button>("Add", [this]() {
             if (!fflib::exists("CMakeLists.txt")) {
                 wm.Alert("No CMakeLists.txt in directory");
                 return;
@@ -454,33 +454,33 @@ public:
     }
 };
 
-class VcpkgManager : public Window {
+class VcpkgManager : public litw::Window {
     std::string tempPath = vcpkgPath;
 public:
-    VcpkgManager() : Window("Vcpkg Manager", 60, 11, winpal) {
+    VcpkgManager() : litw::Window("Vcpkg Manager", 60, 11, winpal) {
         resizeable = false;
-        auto& vbox = Add<VerticalContainer>(2, 2, 1);
-        vbox.Add<TextInput>(55, &tempPath);
-        vbox.Add<Button>("Update path", [this]() {
+        auto& vbox = Add<litw::VerticalContainer>(2, 2, 1);
+        vbox.Add<litw::TextInput>(55, &tempPath);
+        vbox.Add<litw::Button>("Update path", [this]() {
             vcpkgPath = tempPath;
             fflib::create_appdata_file("CITAIDEL_VCPKG_PATH.txt", vcpkgPath);
             });
-        vbox.Add<Button>("Close", [this]() { 
+        vbox.Add<litw::Button>("Close", [this]() {
             wm.RemoveWindow(this); 
             });
     }
 };
 
-class gitignoreManager : public Window {
+class gitignoreManager : public litw::Window {
     std::string gitignoreAdd = "";
 public:
     gitignoreManager() : Window("gitignore Manager", 46, 9, winpal) {
         resizeable = false;
-        auto& vbox = Add<VerticalContainer>(2, 2, 1);
-        vbox.Add<Label>("Appends text at end of gitignore");
-        auto& hbox = vbox.Add<HorizontalContainer>();
-        hbox.Add<TextInput>(30, &gitignoreAdd);
-        hbox.Add<Button>("Append", [this]() {
+        auto& vbox = Add<litw::VerticalContainer>(2, 2, 1);
+        vbox.Add<litw::Label>("Appends text at end of gitignore");
+        auto& hbox = vbox.Add<litw::HorizontalContainer>();
+        hbox.Add<litw::TextInput>(30, &gitignoreAdd);
+        hbox.Add<litw::Button>("Append", [this]() {
             if (!fflib::exists(".gitignore")) {
                 wm.Alert("Cannot find .gitignore");
                 return;
@@ -497,7 +497,7 @@ int main() {
     if (vcpkgPath == "") {
         fflib::create_appdata_file("CITAIDEL_VCPKG_PATH.txt", "");
     }
-    auto start = startmenu<StartMenuWindow>(&wm, winpal);
+    auto start = startmenu<litw::StartMenuWindow>(&wm, winpal);
     start->AddItem<projectManager>("Project Manager");
     start->AddItem<projectFileManager>("Project File Manager");
     start->AddItem<gitWindow>("Git Manager");

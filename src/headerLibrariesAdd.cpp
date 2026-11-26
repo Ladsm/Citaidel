@@ -2,7 +2,7 @@
 #include "textBlobs.hpp"
 #include "pch.h"
 
-void createMktui(WindowManager* wmp) {
+void createMktui(litw::WindowManager* wmp) {
 	if (!fflib::exists("CMakeLists.txt")) {
 		wmp->Alert("No CMakeLists.txt in directory");
 		return;
@@ -17,7 +17,7 @@ void createMktui(WindowManager* wmp) {
 }
 
 
-void createFflib(WindowManager* wmp) {
+void createFflib(litw::WindowManager* wmp) {
 	if (!fflib::exists("CMakeLists.txt")) {
 		wmp->Alert("No CMakeLists.txt in directory");
 		return;

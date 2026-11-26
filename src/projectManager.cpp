@@ -3,7 +3,7 @@
 #include "textBlobs.hpp"
 #include "pch.h"
 
-static bool ensure_project_root(WindowManager* wmp) {
+static bool ensure_project_root(litw::WindowManager* wmp) {
 	if (fflib::exists("CMakeLists.txt")) {
 		return true;
 	}
@@ -15,7 +15,7 @@ static bool ensure_project_root(WindowManager* wmp) {
 	return false;
 }
 
-void init(bool isLibrary, std::string name, WindowManager* wmp) {
+void init(bool isLibrary, std::string name, litw::WindowManager* wmp) {
 	if (name == "") {
 		wmp->Alert("Project name is blank!");
 		return;
@@ -79,7 +79,7 @@ void printtest() {
 	return;
 }
 
-void clean(WindowManager* wmp) {
+void clean(litw::WindowManager* wmp) {
 	if (!ensure_project_root(wmp)) {
 		return;
 	}
@@ -92,7 +92,7 @@ void clean(WindowManager* wmp) {
 	}
 }
 
-void build(WindowManager* wmp, bool Rel, std::string vcpkgpath) {
+void build(litw::WindowManager* wmp, bool Rel, std::string vcpkgpath) {
 	if (!ensure_project_root(wmp)) {
 		return;
 	}
@@ -121,7 +121,7 @@ void build(WindowManager* wmp, bool Rel, std::string vcpkgpath) {
 }
 
 
-void run(WindowManager* wmp) {
+void run(litw::WindowManager* wmp) {
 	if (!ensure_project_root(wmp)) {
 		return;
 	}

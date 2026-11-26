@@ -2,7 +2,7 @@
 #include "pch.h"
 #include <iostream>
 
-void gitInit(WindowManager* wmp) {
+void gitInit(litw::WindowManager* wmp) {
     std::system("git config core.autocrlf input");
     int result = std::system("git init");
     if (result != 0) {
@@ -50,7 +50,7 @@ void gitInit(WindowManager* wmp) {
     std::system("git commit -m \"Initial commit\"");
 }
 
-void gitClone(WindowManager* wmp, const std::string& repoUrl) {
+void gitClone(litw::WindowManager* wmp, const std::string& repoUrl) {
     if (repoUrl.empty()) {
         wmp->Alert("Repository URL cannot be empty.");
         return;
@@ -64,7 +64,7 @@ void gitClone(WindowManager* wmp, const std::string& repoUrl) {
     }
 }
 
-void gitCommitAll(WindowManager* wmp, const std::string& message) {
+void gitCommitAll(litw::WindowManager* wmp, const std::string& message) {
     if (message.empty()) {
         wmp->Alert("Commit message cannot be empty.");
         return;
@@ -89,7 +89,7 @@ void gitCommitAll(WindowManager* wmp, const std::string& message) {
     }
 }
 
-void gitPushToOrigin(WindowManager* wmp, const std::string& branch) {
+void gitPushToOrigin(litw::WindowManager* wmp, const std::string& branch) {
     std::string targetBranch = branch.empty() ? "main" : branch;
     std::string command = "git push origin " + targetBranch;
     int result = std::system(command.c_str());
@@ -99,7 +99,7 @@ void gitPushToOrigin(WindowManager* wmp, const std::string& branch) {
     }
 }
 
-void gitFetch(WindowManager* wmp, const std::string& remote) {
+void gitFetch(litw::WindowManager* wmp, const std::string& remote) {
     std::string targetRemote = remote.empty() ? "origin" : remote;
     std::string command = "git fetch " + targetRemote;
 
@@ -109,7 +109,7 @@ void gitFetch(WindowManager* wmp, const std::string& remote) {
     }
 }
 
-void gitPull(WindowManager* wmp, const std::string& remote, const std::string& branch) {
+void gitPull(litw::WindowManager* wmp, const std::string& remote, const std::string& branch) {
     std::string targetRemote = remote.empty() ? "origin" : remote;
     std::string targetBranch = branch.empty() ? "main" : branch;
     std::string command = "git pull " + targetRemote + " " + targetBranch;
